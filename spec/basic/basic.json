@@ -45,7 +45,9 @@
 				"emitDataFloat": {"args": ["float"]},
 				"emitDataHello": {"args": ["Hello"]},
 				"emitDataString": {"args": ["string"]},
-				"staticAddOne": {"args": ["int"], "return": "int", "static": true}
+				"staticAddOne": {"args": ["int"], "return": "int", "static": true},
+				"promisedDouble": {"return": {"type": "int", "promise": true}},
+				"resolveDouble": {}
 			},
 			"events": {
 				"data": {"args": ["int","int"], "dispatcher": "dataEvent"},

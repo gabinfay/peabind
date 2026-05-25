@@ -294,6 +294,15 @@ describe("basic-wasm",()=>{
         await expectAsync(p).toBeResolvedTo(undefined);
     });
 
+    it("resolves a Promise<int> returned from a class method",async()=>{
+        let mod=await getMod();
+        let h=new mod.Hello(21);
+        let p=h.promisedDouble();
+        expect(p).toBeInstanceOf(Promise);
+        h.resolveDouble();
+        await expectAsync(p).toBeResolvedTo(42);
+    });
+
     it("releases promise callback refs after the producer drops the promise",async()=>{
         let mod=await getMod();
 

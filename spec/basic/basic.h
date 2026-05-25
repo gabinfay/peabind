@@ -93,6 +93,17 @@ public:
 		dataString.emit(s);
 	}
 
+	Promise<int> promisedDouble() {
+		pendingDouble=Promise<int>();
+		return pendingDouble;
+	}
+
+	void resolveDouble() {
+		pendingDouble.resolve(val*2);
+	}
+
+	Promise<int> pendingDouble;
+
 	static std::shared_ptr<Hello> create() {
 		return std::make_shared<Hello>(100);
 	}
