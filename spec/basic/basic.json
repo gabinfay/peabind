@@ -21,6 +21,8 @@
 		"resolvePromisedString": {"args": ["string"]},
 		"getPromisedVoid": {"return": {"type": "void", "promise": true}},
 		"resolvePromisedVoid": {},
+		"getPromisedHello": {"return": {"type": "Hello", "promise": true}},
+		"resolvePromisedHello": {"args": ["int"]},
 		"clearPendingPromises": {},
 		"doesntExist": {"return": "int", "ifdef": "NOTEXIST"}
 	},

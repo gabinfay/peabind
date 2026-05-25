@@ -294,6 +294,16 @@ describe("basic-wasm",()=>{
         await expectAsync(p).toBeResolvedTo(undefined);
     });
 
+    it("resolves a Promise<shared_ptr<Hello>> with a bound class instance",async()=>{
+        let mod=await getMod();
+        let p=mod.getPromisedHello();
+        expect(p).toBeInstanceOf(Promise);
+        mod.resolvePromisedHello(4242);
+        let h=await p;
+        expect(h).toBeInstanceOf(mod.Hello);
+        expect(h.getVal()).toEqual(4242);
+    });
+
     it("releases promise callback refs after the producer drops the promise",async()=>{
         let mod=await getMod();
 

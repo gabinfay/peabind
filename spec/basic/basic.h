@@ -137,4 +137,7 @@ void resolvePromisedString(std::string s);
 Promise<void> getPromisedVoid();
 void resolvePromisedVoid();
 
+Promise<std::shared_ptr<Hello>> getPromisedHello();
+void resolvePromisedHello(int val);
+
 void clearPendingPromises();

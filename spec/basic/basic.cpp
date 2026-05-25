@@ -71,6 +71,7 @@ int peekBuffer(std::vector<uint8_t> buffer, int i) {
 static Promise<int> pendingInt;
 static Promise<std::string> pendingString;
 static Promise<void> pendingVoid;
+static Promise<std::shared_ptr<Hello>> pendingHello;
 
 Promise<int> getPromisedInt() {
 	pendingInt=Promise<int>();
@@ -103,8 +104,18 @@ void resolvePromisedVoid() {
 	pendingVoid.resolve();
 }
 
+Promise<std::shared_ptr<Hello>> getPromisedHello() {
+	pendingHello=Promise<std::shared_ptr<Hello>>();
+	return pendingHello;
+}
+
+void resolvePromisedHello(int val) {
+	pendingHello.resolve(std::make_shared<Hello>(val));
+}
+
 void clearPendingPromises() {
 	pendingInt=Promise<int>();
 	pendingString=Promise<std::string>();
 	pendingVoid=Promise<void>();
+	pendingHello=Promise<std::shared_ptr<Hello>>();
 }
